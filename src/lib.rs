@@ -643,6 +643,20 @@ mod region_fallback_tests {
 }
 
 #[cfg(test)]
+mod byte_line_span_tests {
+    use super::byte_line_span;
+
+    #[test]
+    fn range_ending_after_multibyte_character_reports_line_without_panicking() {
+        let source = "Earlier\nAfter …\nlater";
+        let start = "Earlier\n".len();
+        let end = start + "After …".len();
+
+        assert_eq!(byte_line_span(source, start, end), (2, 2));
+    }
+}
+
+#[cfg(test)]
 mod markdown_block_marker_tests {
     use super::*;
     use crate::format::Format;
